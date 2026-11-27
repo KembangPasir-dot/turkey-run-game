@@ -107,22 +107,26 @@ export function drawTurkey(ctx, t, time) {
     ctx.restore();
   }
 
-  // ---- legs: two orange legs, running scissor ----
-  const legSwing = t.onGround && !t.sliding ? Math.sin(t.runPhase) * 14 : 6;
+  // ---- legs: short, sturdy orange legs, running scissor ----
+  // Feet stay a fixed short distance below the body (never stretched
+  // to the ground while jumping — that read as long thin stilts).
+  const legSwing = t.onGround && !t.sliding ? Math.sin(t.runPhase) * 10 : 4;
+  const legTop = bodyY + 86;
+  const legBottom = bodyY + 102;
   ctx.strokeStyle = '#f08c1a';
-  ctx.lineWidth = 7;
+  ctx.lineWidth = 11;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(cx - 8, bodyY + 88);
-  ctx.lineTo(cx - 8 + legSwing, GROUND_Y + 2);
-  ctx.moveTo(cx + 10, bodyY + 88);
-  ctx.lineTo(cx + 10 - legSwing, GROUND_Y + 2);
+  ctx.moveTo(cx - 8, legTop);
+  ctx.lineTo(cx - 8 + legSwing, legBottom);
+  ctx.moveTo(cx + 10, legTop);
+  ctx.lineTo(cx + 10 - legSwing, legBottom);
   ctx.stroke();
-  // feet
+  // feet: bigger, chunkier ovals at the leg ends
   ctx.fillStyle = '#f08c1a';
   ctx.beginPath();
-  ctx.ellipse(cx - 8 + legSwing, GROUND_Y + 2, 11, 4, 0, 0, Math.PI * 2);
-  ctx.ellipse(cx + 10 - legSwing, GROUND_Y + 2, 11, 4, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx - 8 + legSwing, legBottom, 13, 5, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx + 10 - legSwing, legBottom, 13, 5, 0, 0, Math.PI * 2);
   ctx.fill();
 
   // ---- body: plump golden-brown oval with belly highlight ----

@@ -90,7 +90,9 @@ export function drawHUD(ctx, G) {
   ctx.font = 'bold 13px sans-serif';
   ctx.fillStyle = '#fff3d6';
   ctx.textAlign = 'center';
-  ctx.fillText(gapFrac > 0.5 ? 'FAR BEHIND' : gapFrac > 0.25 ? 'CLOSING IN!' : 'RUN!!', mX + mW / 2, mY0(72) + 8);
+  // state label sits BELOW the meter bar (it was drawn on the bar and
+  // overlapped its fill); the panel has room down to y=110.
+  ctx.fillText(gapFrac > 0.5 ? 'FAR BEHIND' : gapFrac > 0.25 ? 'CLOSING IN!' : 'RUN!!', mX + mW / 2, 100);
 
   // chili boost indicator
   if (w.chiliTimer > 0) {
