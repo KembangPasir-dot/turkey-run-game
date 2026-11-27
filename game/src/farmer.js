@@ -17,15 +17,19 @@ export function createFarmer() {
 }
 
 // dt seconds. turkeyHidden: is the turkey hiding right now.
-// Returns 'step' when a footstep sound should play.
-export function updateFarmer(f, dt, turkeyHidden, turkeyRunning) {
+// act: the current act (ACTS entry) or null — later acts make the farmer
+// faster (he loses less ground while the turkey runs clean) and search
+// shorter, so hiding buys less time. Falls back to FARMER defaults.
+export function updateFarmer(f, dt, turkeyHidden, turkeyRunning, act) {
+  const losePerSecond = act ? act.farmerLose : FARMER.losePerSecond;
+  const searchSeconds = act ? act.searchSeconds : FARMER.searchSeconds;
   f.runPhase += dt * 11;
   f.stepTimer -= dt;
   let stepped = false;
   if (f.stepTimer <= 0 && turkeyRunning) { f.stepTimer = 0.34; stepped = true; }
 
   if (turkeyHidden) {
-    if (!f.searching) { f.searching = true; f.searchTimer = FARMER.searchSeconds; }
+    if (!f.searching) { f.searching = true; f.searchTimer = searchSeconds; }
     f.searchTimer -= dt;
     // While the farmer searches the wrong haystack, he loses ground fast.
     f.gap += FARMER.loseWhileHidden * dt;
@@ -35,7 +39,7 @@ export function updateFarmer(f, dt, turkeyHidden, turkeyRunning) {
     }
   } else {
     f.searching = false;
-    f.gap -= FARMER.losePerSecond * dt; // clean running pulls away
+    f.gap -= losePerSecond * dt; // clean running pulls away (slower in later acts)
   }
   f.gap = Math.max(0, Math.min(FARMER.maxGap, f.gap));
   f.angry = f.gap < 9;

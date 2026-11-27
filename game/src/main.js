@@ -2,7 +2,7 @@
 // One job: the game loop and the state machine
 // (title -> playing -> caught | escaped), wiring every other module together.
 
-import { VIEW_W, VIEW_H, GROUND_Y, GOAL_DISTANCE, SCORE, FARMER, LIVES, PHYSICS } from './config.js';
+import { VIEW_W, VIEW_H, GROUND_Y, GOAL_DISTANCE, SCORE, FARMER, LIVES, PHYSICS, actFor } from './config.js';
 import { sfx, ensureAudio, setMuted, isMuted } from './audio.js';
 import * as input from './input.js';
 import { createTurkey, updateTurkey, drawTurkey, turkeyHitbox } from './turkey.js';
@@ -52,6 +52,7 @@ function resetRun() {
   G.hazards = createHazardState();
   G.world = createWorld((Math.random() * 1e9) | 0);
   initWorldProps(G.world);
+  G.world.stageAnnounce = 3.0; // Act 1 title card at the start of every run
   G.stageSeen = 'farmyard';
   G.state = 'playing';
   G.paused = false;
@@ -92,10 +93,11 @@ function update(dt) {
     updateTurkey(G.turkey, dt, w.speed, jumped, input.holdingDown(), wantsHide, cover);
     if (jumped && G.turkey.onGround === false) sfx.jump();
 
-    const stepped = updateFarmer(G.farmer, dt, G.turkey.hiding, true);
+    const act = actFor(w.distance);
+    const stepped = updateFarmer(G.farmer, dt, G.turkey.hiding, true, act);
     if (stepped) sfx.step();
 
-    updateHazards(G.hazards, dt, w.speed, w.stage.id, worldDifficulty(w), w.rand, VIEW_W);
+    updateHazards(G.hazards, dt, w.speed, w.stage.id, worldDifficulty(w), w.rand, VIEW_W, act);
 
     // score ticks up with distance
     G.score += SCORE.perMetre * (w.speed * dt / 34);
@@ -106,7 +108,7 @@ function update(dt) {
       if (G.turkey.invuln <= 0) {
         G.lives -= 1;
         G.turkey.invuln = 1.6;
-        G.farmer.gap = Math.max(0, G.farmer.gap - FARMER.gainOnHit);
+        G.farmer.gap = Math.max(0, G.farmer.gap - (act ? act.gainOnHit : FARMER.gainOnHit));
         sfx.hit();
         if (G.lives <= 0) { endRun(false); return; }
       }

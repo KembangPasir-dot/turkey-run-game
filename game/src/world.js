@@ -3,7 +3,7 @@
 // (parallax props per stage). The world is a treadmill: the turkey stays
 // near x=300 while the ground scrolls left under it.
 
-import { VIEW_W, GROUND_Y, GOAL_DISTANCE, PHYSICS, stageFor, mulberry32 } from './config.js';
+import { VIEW_W, GROUND_Y, GOAL_DISTANCE, PHYSICS, stageFor, actFor, mulberry32 } from './config.js';
 
 export function createWorld(seed) {
   return {
@@ -54,10 +54,11 @@ function pickKind(table, stageId, r) {
 
 // dt seconds. Returns nothing; mutates w. speedFactor 0.62..1.18 from arrows.
 export function updateWorld(w, dt, speedFactor) {
-  const target = Math.min(
+  const act = actFor(w.distance);
+  const target = (Math.min(
     PHYSICS.maxSpeed,
     PHYSICS.baseSpeed + w.distance * PHYSICS.speedGainPerMetre
-  ) * speedFactor + (w.chiliTimer > 0 ? PHYSICS.chiliBoost : 0);
+  ) + (act ? act.speedBonus : 0)) * speedFactor + (w.chiliTimer > 0 ? PHYSICS.chiliBoost : 0);
   w.speed += (target - w.speed) * Math.min(1, dt * 3);
   const dx = w.speed * dt;
   w.scrollX += dx;
@@ -67,7 +68,7 @@ export function updateWorld(w, dt, speedFactor) {
   const next = stageFor(w.distance);
   if (next.id !== w.stage.id) {
     w.stage = next;
-    w.stageAnnounce = 2.2;
+    w.stageAnnounce = 3.0; // act title card: ~3 s, gameplay keeps running behind it
     seedProps(w);
   }
   if (w.stageAnnounce > 0) w.stageAnnounce -= dt;

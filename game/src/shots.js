@@ -1,5 +1,5 @@
 // GOBBLE RUN — shots.js
-// One job: screenshot mode. Reads ?shot=start|play|caught|escaped (&seed=N)
+// One job: screenshot mode. Reads ?shot=start|play|act2|caught|escaped (&seed=N)
 // and sets up exactly that game state so a headless screenshot shows it.
 // No ?shot param = normal playable game. Shot mode never changes gameplay:
 // it only pre-sets state before the first frame, and freezes updates so
@@ -24,7 +24,7 @@ export function parseShot() {
 // object created by main.js; this mutates it in place.
 export function applyShot(G, shot, seed) {
   const rand = mulberry32(seed * 7919 + 13);
-  G.state = shot === 'start' ? 'title' : shot === 'play' ? 'playing' : shot === 'caught' ? 'caught' : 'escaped';
+  G.state = shot === 'start' ? 'title' : shot === 'caught' ? 'caught' : shot === 'escaped' ? 'escaped' : 'playing';
   G.shotMode = true;
 
   if (shot === 'start') {
@@ -72,6 +72,35 @@ export function applyShot(G, shot, seed) {
     G.hazards.pickups.push({ id: 9104, kind: 'corn', x: 1120, y: 480, bob: 2 });
     G.hazards.covers.push({ id: 9105, kind: 'hay', x: 1180, w: 96, gone: false });
     G.score = 1250;
+    G.lives = 3;
+    G.best = 640;
+    return;
+  }
+
+  if (shot === 'act2') {
+    // Act 2 title-card moment mid-run: barn stage, Act 2 card banner showing
+    // over live gameplay — turkey mid-jump over a crate, farmer behind,
+    // knife falling ahead, corn in the air, full HUD.
+    G.world = createWorld(seed);
+    initWorldProps(G.world);
+    G.world.distance = 312;
+    G.world.stage = { id: 'barn', name: 'BARN', from: 300, to: 650, skyTop: '#e8893a', skyBottom: '#f6c98a', ground: '#9c5f24', groundDark: '#7a4716' };
+    G.world.stageAnnounce = 3.0; // frozen in shot mode: card fully visible
+    G.turkey = createTurkey();
+    G.turkey.y = 612 - 104 - 150; // mid-jump
+    G.turkey.onGround = false;
+    G.turkey.vy = -220;
+    G.farmer = createFarmer();
+    G.farmer.gap = 12;
+    G.hazards = createHazardState();
+    spawnObstacle(G.hazards, 'barn', 620, rand, 'crate'); // crate under the jump
+    spawnObstacle(G.hazards, 'barn', 980, rand, 'haybale');
+    G.hazards.knives.push({ id: 9301, x: 880, y: 120, vy: 600, w: 26, h: 96 });
+    G.hazards.pickups.push({ id: 9302, kind: 'corn', x: 640, y: 420, bob: 0 });
+    G.hazards.pickups.push({ id: 9303, kind: 'golden', x: 760, y: 380, bob: 1 });
+    G.hazards.pickups.push({ id: 9304, kind: 'corn', x: 1120, y: 480, bob: 2 });
+    G.hazards.covers.push({ id: 9305, kind: 'hay', x: 1180, w: 96, gone: false });
+    G.score = 1980;
     G.lives = 3;
     G.best = 640;
     return;

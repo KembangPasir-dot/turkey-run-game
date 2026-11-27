@@ -8,6 +8,28 @@ export const GROUND_Y = 612; // top edge of the ground strip
 
 export const GOAL_DISTANCE = 1000; // metres to the forest gate = ESCAPED
 
+// The 3-act story, folded into the existing stage progression:
+// Act 1 = farmyard (0-300m), Act 2 = barn (300-650m), Act 3 = kitchen (650-1000m).
+// Each act carries its own difficulty knobs — Act 1 keeps the current
+// tutorial-easy pace; later acts make the farmer faster, sharper and
+// the hazards denser. The forest gate (1000m+) is the ending, not an act.
+export const ACTS = [
+  { id: 'farmyard', num: 1, name: 'Pagi di Peternakan',
+    line: 'Pagi Thanksgiving — kalkun sadar hari ini gilirannya, petani mulai mengejar.',
+    farmerLose: 1.15, searchSeconds: 2.6, gainOnHit: 9, spawnMul: 1.0, knifeMul: 1.0, speedBonus: 0 },
+  { id: 'barn', num: 2, name: 'Kejar-kejaran di Gudang',
+    line: 'Kejaran masuk ke gudang — pisau berjatuhan, peti menumpuk, petani makin garang.',
+    farmerLose: 0.85, searchSeconds: 2.0, gainOnHit: 11, spawnMul: 0.85, knifeMul: 0.8, speedBonus: 25 },
+  { id: 'kitchen', num: 3, name: 'Lolos dari Dapur ke Hutan',
+    line: 'Dapur paling berbahaya — oven menyala, pisau di dekat — lalu pintu belakang ke hutan!',
+    farmerLose: 0.55, searchSeconds: 1.5, gainOnHit: 13, spawnMul: 0.7, knifeMul: 0.65, speedBonus: 50 },
+];
+
+export function actFor(distance) {
+  const stage = stageFor(distance);
+  return ACTS.find((a) => a.id === stage.id) || null;
+}
+
 export const STAGES = [
   { id: 'farmyard', name: 'FARMYARD', from: 0,    to: 300,
     skyTop: '#ff9d00', skyBottom: '#ffd76a', ground: '#b5772e', groundDark: '#8f5a1d' },

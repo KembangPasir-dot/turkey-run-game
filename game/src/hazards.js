@@ -64,18 +64,21 @@ function spawnCover(H, rand, viewW) {
 
 // Move everything left by the world speed; spawn on timers.
 // difficulty 0..1 grows with distance (stages get denser).
-export function updateHazards(H, dt, speed, stageId, difficulty, rand, viewW) {
+// act (optional): later acts shrink the spawn gaps further.
+export function updateHazards(H, dt, speed, stageId, difficulty, rand, viewW, act) {
+  const spawnMul = act ? act.spawnMul : 1;
+  const knifeMul = act ? act.knifeMul : 1;
   H.spawnT -= dt;
   if (H.spawnT <= 0) {
     spawnObstacle(H, stageId, viewW + 60, rand);
     const span = SPAWN.obstacleEveryMax - (SPAWN.obstacleEveryMax - SPAWN.obstacleEveryMin) * difficulty;
-    H.spawnT = span * (0.75 + rand() * 0.5);
+    H.spawnT = span * spawnMul * (0.75 + rand() * 0.5);
   }
   H.knifeT -= dt;
   if (H.knifeT <= 0) {
     spawnKnife(H, rand, viewW);
     const span = SPAWN.knifeEveryMax - (SPAWN.knifeEveryMax - SPAWN.knifeEveryMin) * difficulty;
-    H.knifeT = span * (0.8 + rand() * 0.4);
+    H.knifeT = span * knifeMul * (0.8 + rand() * 0.4);
   }
   H.cornT -= dt;
   if (H.cornT <= 0) {

@@ -4,7 +4,7 @@
 // Dense golden UI: chunky panels, gold borders, big type, packed with
 // decorations so no screen looks empty.
 
-import { VIEW_W, VIEW_H, GOAL_DISTANCE, PALETTE } from './config.js';
+import { VIEW_W, VIEW_H, GOAL_DISTANCE, PALETTE, actFor } from './config.js';
 
 function panel(ctx, x, y, w, h, fill) {
   ctx.fillStyle = fill || 'rgba(58, 31, 13, 0.82)';
@@ -102,13 +102,34 @@ export function drawHUD(ctx, G) {
     panel(ctx, VIEW_W / 2 - 150, 130, 300, 44, 'rgba(76, 122, 52, 0.88)');
     goldText(ctx, 'HIDDEN! Farmer is searching…', VIEW_W / 2, 152, 18, '#fff3d6', 'center');
   }
-  // stage banner
-  if (w.stageAnnounce > 0) {
-    const a = Math.min(1, w.stageAnnounce);
+  // act title card — golden banner over live gameplay (game keeps running
+  // behind it, ~3 s at each act start). Big act name + one story sentence.
+  const act = actFor(w.distance);
+  if (w.stageAnnounce > 0 && act) {
+    const a = Math.min(1, w.stageAnnounce); // fades out over the last second
     ctx.save();
     ctx.globalAlpha = a;
-    panel(ctx, VIEW_W / 2 - 260, 190, 520, 64, 'rgba(58,31,13,0.88)');
-    goldText(ctx, '★ ' + w.stage.name + ' ★', VIEW_W / 2, 222, 32, '#ffd94d', 'center');
+    const cx = VIEW_W / 2, cw = 900, ch = 150, cy = 148;
+    const grad = ctx.createLinearGradient(cx - cw / 2, 0, cx + cw / 2, 0);
+    grad.addColorStop(0, '#7d140e');
+    grad.addColorStop(0.5, '#b3231b');
+    grad.addColorStop(1, '#7d140e');
+    panel(ctx, cx - cw / 2, cy, cw, ch, grad);
+    // inner gold frame + corner studs for density
+    ctx.strokeStyle = '#ff9d00';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(cx - cw / 2 + 8, cy + 8, cw - 16, ch - 16, 8);
+    ctx.stroke();
+    ctx.fillStyle = '#ffd94d';
+    for (const [sx, sy] of [[cx - cw / 2 + 16, cy + 16], [cx + cw / 2 - 16, cy + 16], [cx - cw / 2 + 16, cy + ch - 16], [cx + cw / 2 - 16, cy + ch - 16]]) {
+      ctx.beginPath();
+      ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    goldText(ctx, '★  BAB ' + act.num + '  ★', cx, cy + 30, 20, '#ff9d00', 'center');
+    goldText(ctx, act.name, cx, cy + 74, 42, '#ffd94d', 'center');
+    goldText(ctx, act.line, cx, cy + 120, 18, '#fff3d6', 'center');
     ctx.restore();
   }
 }
@@ -164,13 +185,17 @@ export function drawTitle(ctx, G, time) {
   goldText(ctx, 'The farmer wants you in the OVEN. Dodge fences, ovens & falling', VIEW_W / 2, 272, 19, '#fff3d6', 'center');
   goldText(ctx, 'carving knives — grab corn, hide in the hay, reach the FOREST GATE at 1000 m!', VIEW_W / 2, 300, 19, '#fff3d6', 'center');
 
-  drawControlsRow(ctx, 344);
+  // 3-act legend — the story at a glance on the cover screen
+  panel(ctx, VIEW_W / 2 - 470, 324, 940, 36, 'rgba(178, 35, 27, 0.9)');
+  goldText(ctx, 'BAB 1 Pagi di Peternakan  →  BAB 2 Kejar-kejaran di Gudang  →  BAB 3 Lolos dari Dapur ke Hutan', VIEW_W / 2, 343, 17, '#ffd94d', 'center');
+
+  drawControlsRow(ctx, 372);
 
   // best distance + start prompt, bouncing
   const bounce = Math.sin(time * 4) * 4;
-  panel(ctx, VIEW_W / 2 - 300, 430 + bounce, 600, 76, 'rgba(178, 35, 27, 0.9)');
-  goldText(ctx, '▶  PRESS SPACE OR CLICK TO RUN  ◀', VIEW_W / 2, 456 + bounce, 26, '#ffd94d', 'center');
-  goldText(ctx, 'BEST ESCAPE: ' + G.best + ' m   •   3 LIVES   •   HIDE IN HAYSTACKS (hold ↓)', VIEW_W / 2, 486 + bounce, 16, '#fff3d6', 'center');
+  panel(ctx, VIEW_W / 2 - 300, 448 + bounce, 600, 76, 'rgba(178, 35, 27, 0.9)');
+  goldText(ctx, '▶  PRESS SPACE OR CLICK TO RUN  ◀', VIEW_W / 2, 474 + bounce, 26, '#ffd94d', 'center');
+  goldText(ctx, 'BEST ESCAPE: ' + G.best + ' m   •   3 LIVES   •   HIDE IN HAYSTACKS (hold ↓)', VIEW_W / 2, 504 + bounce, 16, '#fff3d6', 'center');
 
   // bottom strip: what to dodge / grab — a mini legend, keeps the screen full
   panel(ctx, 60, 540, 980, 120, 'rgba(58,31,13,0.85)');
