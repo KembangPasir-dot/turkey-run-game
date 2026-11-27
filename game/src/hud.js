@@ -100,7 +100,7 @@ export function drawHUD(ctx, G) {
   // hiding indicator
   if (G.turkey.hiding) {
     panel(ctx, VIEW_W / 2 - 150, 130, 300, 44, 'rgba(76, 122, 52, 0.88)');
-    goldText(ctx, 'HIDDEN! Farmer is searching…', VIEW_W / 2, 152, 18, '#fff3d6', 'center');
+    goldText(ctx, 'HIDDEN! Farmer is searching...', VIEW_W / 2, 152, 18, '#fff3d6', 'center');
   }
   // act title card — golden banner over live gameplay (game keeps running
   // behind it, ~3 s at each act start). Big act name + one story sentence.
@@ -139,8 +139,8 @@ function mY0(y) { return y; }
 function drawControlsRow(ctx, y) {
   const items = [
     ['SPACE / CLICK', 'JUMP'],
-    ['↓ / S (hold)', 'SLIDE / HIDE'],
-    ['← →', 'SPEED'],
+    ['DOWN / S (hold)', 'SLIDE / HIDE'],
+    ['LEFT / RIGHT', 'SPEED'],
     ['P', 'PAUSE'],
     ['M', 'MUTE'],
     ['R', 'RESTART'],
@@ -183,7 +183,7 @@ export function drawTitle(ctx, G, time) {
   // story strip — dense, packed with the stakes
   panel(ctx, VIEW_W / 2 - 470, 252, 940, 64, 'rgba(122, 61, 12, 0.9)');
   goldText(ctx, 'The farmer wants you in the OVEN. Dodge fences, ovens & falling', VIEW_W / 2, 272, 19, '#fff3d6', 'center');
-  goldText(ctx, 'carving knives — grab corn, hide in the hay, reach the FOREST GATE at 1000 m!', VIEW_W / 2, 300, 19, '#fff3d6', 'center');
+  goldText(ctx, 'carving knives - grab corn, hide in the hay, reach the FOREST GATE at 1000 m!', VIEW_W / 2, 300, 19, '#fff3d6', 'center');
 
   // 3-act legend — the story at a glance on the cover screen
   panel(ctx, VIEW_W / 2 - 470, 324, 940, 36, 'rgba(178, 35, 27, 0.9)');
@@ -194,17 +194,17 @@ export function drawTitle(ctx, G, time) {
   // best distance + start prompt, bouncing
   const bounce = Math.sin(time * 4) * 4;
   panel(ctx, VIEW_W / 2 - 300, 448 + bounce, 600, 76, 'rgba(178, 35, 27, 0.9)');
-  goldText(ctx, '▶  PRESS SPACE OR CLICK TO RUN  ◀', VIEW_W / 2, 474 + bounce, 26, '#ffd94d', 'center');
-  goldText(ctx, 'BEST ESCAPE: ' + G.best + ' m   •   3 LIVES   •   HIDE IN HAYSTACKS (hold ↓)', VIEW_W / 2, 504 + bounce, 16, '#fff3d6', 'center');
+  goldText(ctx, '>  PRESS SPACE OR CLICK TO RUN  <', VIEW_W / 2, 474 + bounce, 26, '#ffd94d', 'center');
+  goldText(ctx, 'BEST ESCAPE: ' + G.best + ' m   |   3 LIVES   |   HIDE IN HAYSTACKS (hold DOWN)', VIEW_W / 2, 504 + bounce, 16, '#fff3d6', 'center');
 
   // bottom strip: what to dodge / grab — a mini legend, keeps the screen full
   panel(ctx, 60, 540, 980, 120, 'rgba(58,31,13,0.85)');
   goldText(ctx, 'DODGE:', 90, 566, 18, '#ff9d00');
-  goldText(ctx, 'falling knives   🔥 hot ovens   🪵 fences & crates   🍳 pots & rolling pins', 200, 566, 18, '#fff3d6');
+  goldText(ctx, 'falling knives   hot ovens   fences & crates   pots & rolling pins', 200, 566, 18, '#fff3d6');
   goldText(ctx, 'GRAB:', 90, 600, 18, '#ff9d00');
-  goldText(ctx, 'corn +50   ✨ golden corn +300   chili = SPEED BOOST', 200, 600, 18, '#fff3d6');
+  goldText(ctx, 'corn +50   golden corn +300   chili = SPEED BOOST', 200, 600, 18, '#fff3d6');
   goldText(ctx, 'HIDE:', 90, 634, 18, '#ff9d00');
-  goldText(ctx, 'hold ↓ next to a haystack or barrel — the farmer stops, searches “?”, and loses ground!', 200, 634, 18, '#fff3d6');
+  goldText(ctx, 'hold DOWN next to a haystack or barrel - the farmer stops, searches "?", and loses ground!', 200, 634, 18, '#fff3d6');
 }
 
 export function drawPause(ctx) {
@@ -212,7 +212,7 @@ export function drawPause(ctx) {
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   panel(ctx, VIEW_W / 2 - 260, VIEW_H / 2 - 80, 520, 160, 'rgba(58,31,13,0.92)');
   goldText(ctx, 'PAUSED', VIEW_W / 2, VIEW_H / 2 - 30, 44, '#ffd94d', 'center');
-  goldText(ctx, 'Press P to keep running — the farmer is waiting…', VIEW_W / 2, VIEW_H / 2 + 30, 18, '#fff3d6', 'center');
+  goldText(ctx, 'Press P to keep running - the farmer is waiting...', VIEW_W / 2, VIEW_H / 2 + 30, 18, '#fff3d6', 'center');
 }
 
 function drawEndShell(ctx, title, titleColor, lines, G) {
@@ -227,24 +227,24 @@ function drawEndShell(ctx, title, titleColor, lines, G) {
   }
   // score strip
   panel(ctx, VIEW_W / 2 - 360, 440, 720, 90, 'rgba(122, 61, 12, 0.92)');
-  goldText(ctx, 'DISTANCE  ' + Math.floor(G.world.distance) + ' m    •    SCORE  ' + G.score + '    •    BEST  ' + G.best + ' m', VIEW_W / 2, 468, 24, '#ffd94d', 'center');
-  goldText(ctx, G.world.distance >= GOAL_DISTANCE ? 'NEW BEST ESCAPE!' : 'The oven is still warm… try again!', VIEW_W / 2, 504, 18, '#fff3d6', 'center');
+  goldText(ctx, 'DISTANCE  ' + Math.floor(G.world.distance) + ' m    |    SCORE  ' + G.score + '    |    BEST  ' + G.best + ' m', VIEW_W / 2, 468, 24, '#ffd94d', 'center');
+  goldText(ctx, G.world.distance >= GOAL_DISTANCE ? 'NEW BEST ESCAPE!' : 'The oven is still warm... try again!', VIEW_W / 2, 504, 18, '#fff3d6', 'center');
   const bounce = Math.sin(performance.now() / 300) * 3;
-  goldText(ctx, '▶  PRESS R OR CLICK TO RUN AGAIN  ◀', VIEW_W / 2, 590 + bounce, 26, '#ffd94d', 'center');
+  goldText(ctx, '>  PRESS R OR CLICK TO RUN AGAIN  <', VIEW_W / 2, 590 + bounce, 26, '#ffd94d', 'center');
 }
 
 export function drawCaught(ctx, G) {
   drawEndShell(ctx, 'CAUGHT!', '#ff6b5e', [
-    ['The farmer got you — Thanksgiving dinner it is…', '#fff3d6', 22],
+    ['The farmer got you - Thanksgiving dinner it is...', '#fff3d6', 22],
     ['Next time: jump the knives, hide in the hay, keep running!', '#ff9d00', 20],
-    ['TIP: hold DOWN by a haystack — the farmer searches and loses you.', '#ffd94d', 18],
+    ['TIP: hold DOWN by a haystack - the farmer searches and loses you.', '#ffd94d', 18],
   ], G);
 }
 
 export function drawEscaped(ctx, G) {
   drawEndShell(ctx, 'ESCAPED!', '#ffd94d', [
-    ['You reached the FOREST GATE at 1000 m — FREE at last!', '#fff3d6', 22],
+    ['You reached the FOREST GATE at 1000 m - FREE at last!', '#fff3d6', 22],
     ['The farmer is still searching the haystacks. Gobble gobble!', '#ff9d00', 20],
-    ['TIP: beat your best — grab more golden corn, hide less.', '#ffd94d', 18],
+    ['TIP: beat your best - grab more golden corn, hide less.', '#ffd94d', 18],
   ], G);
 }

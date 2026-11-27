@@ -15,13 +15,13 @@ export const GOAL_DISTANCE = 1000; // metres to the forest gate = ESCAPED
 // the hazards denser. The forest gate (1000m+) is the ending, not an act.
 export const ACTS = [
   { id: 'farmyard', num: 1, name: 'Pagi di Peternakan',
-    line: 'Pagi Thanksgiving — kalkun sadar hari ini gilirannya, petani mulai mengejar.',
+    line: 'Pagi Thanksgiving - kalkun sadar hari ini gilirannya, petani mulai mengejar.',
     farmerLose: 1.15, searchSeconds: 2.6, gainOnHit: 9, spawnMul: 1.0, knifeMul: 1.0, speedBonus: 0 },
   { id: 'barn', num: 2, name: 'Kejar-kejaran di Gudang',
-    line: 'Kejaran masuk ke gudang — pisau berjatuhan, peti menumpuk, petani makin garang.',
+    line: 'Kejaran masuk ke gudang - pisau berjatuhan, peti menumpuk, petani makin garang.',
     farmerLose: 0.85, searchSeconds: 2.0, gainOnHit: 11, spawnMul: 0.85, knifeMul: 0.8, speedBonus: 25 },
   { id: 'kitchen', num: 3, name: 'Lolos dari Dapur ke Hutan',
-    line: 'Dapur paling berbahaya — oven menyala, pisau di dekat — lalu pintu belakang ke hutan!',
+    line: 'Dapur paling berbahaya - oven menyala, pisau di dekat - lalu pintu belakang ke hutan!',
     farmerLose: 0.55, searchSeconds: 1.5, gainOnHit: 13, spawnMul: 0.7, knifeMul: 0.65, speedBonus: 50 },
 ];
 
